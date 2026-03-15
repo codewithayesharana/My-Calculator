@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My first Calculator</title>
+
+    <style>
+      .main {
+        width: 350px;
+        height: 500px;
+        margin: 100px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border: 5px solid rgb(202, 4, 70);
+        background-color: skyblue;
+        border-radius: 10px;
+      }
+      #result {
+        width: 310px;
+        height: 50px;
+        font-size: 25px;
+        font-family: "Times New Roman", Times, serif;
+
+        font-weight: 600;
+
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        border-radius: 5px;
+        border: 2px solid rgb(202, 4, 70);
+        margin-left: 17px;
+      }
+      h1 {
+        color: rgb(202, 4, 70);
+        text-align: center;
+        font-weight: 600;
+        font-family: "Times New Roman", Times, serif;
+      }
+      input {
+        border: 2px solid rgb(202, 4, 70);
+
+        border-radius: 5px;
+        margin-left: 17px;
+
+        width: 307px;
+        height: 50px;
+        font-size: 25px;
+        font-family: "Times New Roman", Times, serif;
+        font-weight: 600;
+      }
+      #btns {
+        width: 310px;
+        height: 300px;
+        border: 1px solid;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        gap: 10px;
+        border: 2px solid rgb(202, 4, 70);
+
+        border-radius: 5px;
+        margin-left: 17px;
+        flex-wrap: wrap;
+      }
+      #btns button {
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+        background-color: rgb(202, 4, 70);
+        color: rgb(255, 255, 255);
+        cursor: pointer;
+        border: none;
+        font-size: 20px;
+        transition: 0.5s ease;
+      }
+      #btns button:hover {
+        background-color: pink;
+        color: rgb(131, 7, 28);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <h1>Calculator</h1>
+      <div id="result">Result</div>
+      <input id="inputtext" type="text" placeholder="Enter Your number" />
+      <div id="btns">
+        <button onclick="ApendValue('1')">1</button>
+        <button onclick="ApendValue('2')">2</button>
+        <button onclick="ApendValue('3')">3</button>
+        <button onclick="ApendValue('/')">/</button>
+
+        <button onclick="ApendValue('4')">4</button>
+        <button onclick="ApendValue('5')">5</button>
+        <button onclick="ApendValue('6')">6</button>
+        <button onclick="ApendValue('*')">*</button>
+
+        <button onclick="ApendValue('7')">7</button>
+        <button onclick="ApendValue('8')">8</button>
+        <button onclick="ApendValue('9')">9</button>
+        <button onclick="ApendValue('+')">+</button>
+
+        <button onclick="ApendValue('7')">0</button>
+        <button onclick="Clear()">C</button>
+        <button onclick="ApendValue('9')">-</button>
+        <button onclick="Calculate()">=</button>
+      </div>
+    </div>
+
+    <script>
+      var inputtext = document.getElementById("inputtext");
+      var result = document.getElementById("result");
+
+      function ApendValue(value) {
+        inputtext.value += value;
+      }
+
+      function Calculate() {
+        result.innerText = eval(inputtext.value);
+      }
+      function Clear() {
+        inputtext.value = "";
+      }
+    </script>
+  </body>
+</html>
